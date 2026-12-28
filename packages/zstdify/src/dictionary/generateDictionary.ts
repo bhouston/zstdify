@@ -63,6 +63,13 @@ type CandidateScore = {
 
 const DEFAULT_MAX_DICT_SIZE = 112_640;
 
+/**
+ * @requires min <= max && value === value
+ * @ensures result >= min && result <= max
+ * @ensures value >= min || result === min
+ * @ensures value <= max || result === max
+ * @ensures value < min || value > max || result === value
+ */
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
