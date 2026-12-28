@@ -29,13 +29,13 @@
   "dependencies": {
     "debug": "^4.3.4",
     "is-zst": "^1.0.0",
-    "tmp": "^0.2.1",
+    "tmp": "^0.2.7",
     "tmp-promise": "^3.0.3"
   },
   "devDependencies": {
     "@types/debug": "^4.1.12",
     "@types/node": "^24",
-    "vitest": "^4.0.0"
+    "vitest": "^4.1.12"
   },
   "engines": {
     "node": ">=20.0.0"
