@@ -59,8 +59,13 @@ function hash3(data: Uint8Array, pos: number): number {
   return ((a * 2654435761 + b * 2246822519 + c * 3266489917) >>> 0) >>> (32 - HASH_BITS);
 }
 
+/**
+ * @ensures result === (a.length === b.length && forall(0, a.length, (i) => a[i] === b[i]))
+ */
 function bytesEqual(a: Uint8Array, b: Uint8Array): boolean {
   if (a.length !== b.length) return false;
+  /** @invariant i >= 0 && i <= a.length
+   * @invariant forall(0, i, (k) => a[k] === b[k]) */
   for (let i = 0; i < a.length; i++) {
     if ((a[i] ?? 0) !== (b[i] ?? 0)) return false;
   }

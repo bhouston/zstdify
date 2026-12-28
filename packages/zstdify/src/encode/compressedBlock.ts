@@ -406,8 +406,13 @@ function hashHistogram(histogram: Uint32Array): number {
   return hash >>> 0;
 }
 
+/**
+ * @ensures result === (a.length === b.length && forall(0, a.length, (i) => a[i] === b[i]))
+ */
 function histogramsEqual(a: Uint32Array, b: Uint32Array): boolean {
   if (a.length !== b.length) return false;
+  /** @invariant i >= 0 && i <= a.length
+   * @invariant forall(0, i, (k) => a[k] === b[k]) */
   for (let i = 0; i < a.length; i++) {
     if ((a[i] ?? 0) !== (b[i] ?? 0)) return false;
   }

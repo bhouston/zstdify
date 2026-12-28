@@ -20,7 +20,7 @@
     "make-release:cli": "node scripts/make-release.ts packages/cli"
   },
   "devDependencies": {
-    "@rattlescript/cli": "0.0.16",
+    "@rattlescript/cli": "0.0.17",
     "@types/node": "^24",
     "@typescript/native-preview": "7.0.0-dev.20251229.1",
     "@vitest/coverage-v8": "^4.0.0",
