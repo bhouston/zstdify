@@ -105,6 +105,12 @@ function normalizeOptions(sampleCount: number, options?: GenerateDictionaryOptio
     }
   }
 
+  for (const key of ['k', 'd', 'steps', 'split', 'f', 'accel', 'selectivity'] as const) {
+    if (Number.isNaN(options?.[key])) {
+      throw new ZstdError(`${key} must not be NaN`, 'parameter_unsupported');
+    }
+  }
+
   const k = clamp(Math.trunc(options?.k ?? kDefault), 8, 1024);
   const d = clamp(Math.trunc(options?.d ?? dDefault), 1, 64);
   const steps = clamp(Math.trunc(options?.steps ?? stepsDefault), 1, 1000);
@@ -215,11 +221,21 @@ function harvestCandidates(
   return [...map.values()];
 }
 
+/**
+ * @requires Number.isInteger(target) && target > 0 && proposed >= 0
+ * @ensures result > 0 && result <= target
+ * @ensures target > 256 || result === target
+ * @ensures target < 256 || result >= 256
+ */
+function boundedShrinkSize(target: number, proposed: number): number {
+  return Math.min(target, Math.max(256, proposed));
+}
+
 function maybeShrink(target: number, shrink: boolean | number): number {
   if (shrink === false) return target;
-  if (shrink === true) return Math.max(256, Math.floor(target * 0.75));
+  if (shrink === true) return boundedShrinkSize(target, Math.floor(target * 0.75));
   if (Number.isFinite(shrink) && shrink >= 1) {
-    return Math.max(256, Math.floor(target / shrink));
+    return boundedShrinkSize(target, Math.floor(target / shrink));
   }
   throw new ZstdError('shrink must be boolean or number >= 1', 'parameter_unsupported');
 }

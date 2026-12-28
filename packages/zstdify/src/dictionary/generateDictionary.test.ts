@@ -33,6 +33,18 @@ describe('generateDictionary', () => {
     expect(dict.length).toBeLessThanOrEqual(513);
   });
 
+  it.each([true, 2])('respects small maximum sizes when shrinking with %s', (shrink) => {
+    for (const sample of [sampleBytes('a'), sampleBytes('a'.repeat(512))]) {
+      const dict = generateDictionary([sample], { maxDictSize: 64, shrink });
+      expect(dict.length).toBeGreaterThan(0);
+      expect(dict.length).toBeLessThanOrEqual(64);
+    }
+  });
+
+  it.each(['k', 'd', 'steps', 'split', 'f', 'accel', 'selectivity'])('rejects NaN for %s', (key) => {
+    expect(() => generateDictionary([sampleBytes('a'.repeat(512))], { [key]: Number.NaN })).toThrow(key);
+  });
+
   it('supports algorithm variants', () => {
     const samples = [
       sampleBytes('compressor dictionary training corpus repeated tokens phrase phrase phrase'),
@@ -54,6 +66,7 @@ describe('generateDictionary', () => {
     const samples = [sampleBytes('abc')];
     expect(() => generateDictionary(samples, { maxDictSize: 0 })).toThrow(/maxDictSize/i);
     expect(() => generateDictionary(samples, { dictId: 0 })).toThrow(/dictId/i);
+    expect(() => generateDictionary(samples, { maxDictSize: 64, shrink: 0 })).toThrow(/shrink/i);
     expect(() => generateDictionary([], { maxDictSize: 64 })).toThrow(/at least one sample/i);
   });
 });

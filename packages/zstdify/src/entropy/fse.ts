@@ -127,10 +127,20 @@ function readU32LESafe(data: Uint8Array, offset: number): number {
   return (data[offset]! | (data[offset + 1]! << 8) | (data[offset + 2]! << 16) | (data[offset + 3]! << 24)) >>> 0;
 }
 
+/**
+ * @requires Number.isInteger(v) && v >= 0 && v <= 4294967295
+ * @ensures result >= -1 && result <= 31
+ * @ensures v !== 0 || result === -1
+ */
 function highbit32(v: number): number {
   return 31 - Math.clz32(v >>> 0);
 }
 
+/**
+ * @requires Number.isInteger(v) && v >= 0 && v <= 4294967295
+ * @ensures result >= 0 && result <= 32
+ * @ensures (v === 0) === (result === 32)
+ */
 function ctz32(v: number): number {
   const x = v >>> 0;
   if (x === 0) return 32;
