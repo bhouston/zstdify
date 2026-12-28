@@ -98,7 +98,7 @@ function main(): void {
   );
   const implColors = implDomain.map((impl) => implColorByName[impl] ?? '#7f7f7f');
   const vlSpec = {
-    $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+    $schema: 'https://vega.github.io/schema/vega-lite/v6.json',
     vconcat: [
       {
         title: 'Compression throughput (MB/s)',
@@ -157,7 +157,7 @@ function main(): void {
   }
 
   const ratioSpec = {
-    $schema: 'https://vega.github.io/schema/vega-lite/v5.json',
+    $schema: 'https://vega.github.io/schema/vega-lite/v6.json',
     width: 760,
     height: { step: 18 },
     title: 'Size comparison: Original vs Node zstd vs zstdify',
