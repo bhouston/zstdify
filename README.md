@@ -1,7 +1,7 @@
 # zstdify
 
 [![NPM Package][npm]][npm-url]
-[![RattleScript verified coverage](https://raw.githubusercontent.com/bhouston/zstdify/rattlescript-badges/verified.svg)](https://github.com/bhouston/zstdify/actions/workflows/verify.yml)
+[![VerifyScript verified coverage](https://raw.githubusercontent.com/bhouston/zstdify/verifyscript-badges/verified.svg)](https://github.com/bhouston/zstdify/actions/workflows/verify.yml)
 [![NPM Downloads][npm-downloads]][npmtrends-url]
 [![Tests][tests-badge]][tests-url]
 [![Coverage][coverage-badge]][coverage-url]

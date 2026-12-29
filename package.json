@@ -10,7 +10,7 @@
     "check": "pnpm lint && pnpm format",
     "tsc": "tsgo -b",
     "tsgo": "pnpm -r tsgo",
-    "verify": "rts check --project packages/zstdify",
+    "verify": "vsc --project packages/zstdify",
     "test": "pnpm vitest",
     "coverage": "vitest run --coverage",
     "format": "oxfmt .",
@@ -20,7 +20,6 @@
     "make-release:cli": "node scripts/make-release.ts packages/cli"
   },
   "devDependencies": {
-    "@rattlescript/cli": "0.0.17",
     "@types/node": "^24",
     "@typescript/native-preview": "7.0.0-dev.20251229.1",
     "@vitest/coverage-v8": "^4.0.0",
@@ -28,6 +27,7 @@
     "oxfmt": "^0.41.0",
     "oxlint": "^1.56.0",
     "rimraf": "^6.0.1",
+    "verifyscript": "0.0.19",
     "vite": "^8.4.6",
     "vitest": "^4.1.12"
   },
