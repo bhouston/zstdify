@@ -15,6 +15,12 @@ export interface FSEDecodeTable {
 }
 
 const FSE_MIN_TABLELOG = 5;
+/**
+ * @numeric int
+ * @requires tableSize === 32 || tableSize === 64 || tableSize === 128 || tableSize === 256 || tableSize === 512
+ * @ensures result >= 23 && result < tableSize
+ * @ensures result % 2 === 1
+ */
 const FSE_TABLESTEP = (tableSize: number) => (tableSize >> 1) + (tableSize >> 3) + 3;
 
 /**
