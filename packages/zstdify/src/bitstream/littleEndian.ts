@@ -3,6 +3,11 @@
  * All reads are bounds-checked.
  */
 
+/**
+ * @requires Number.isSafeInteger(offset) && offset >= 0 && offset < data.length
+ * @requires Number.isSafeInteger(offset + 1) && offset + 1 < data.length
+ * @ensures result === (data[offset] | (data[offset + 1] << 8))
+ */
 export function readU16LE(data: Uint8Array, offset: number): number {
   if (offset + 2 > data.length) {
     throw new RangeError(`readU16LE: offset ${offset} + 2 exceeds length ${data.length}`);
