@@ -18,6 +18,12 @@ export function readU16LE(data: Uint8Array, offset: number): number {
   return a | (b << 8);
 }
 
+/**
+ * @numeric int
+ * @requires offset >= 0 && offset <= data.length - 4
+ * @ensures result >= 0 && result <= 4294967295
+ * @ensures result === ((data[offset] | (data[offset + 1] << 8) | (data[offset + 2] << 16) | (data[offset + 3] << 24)) >>> 0)
+ */
 export function readU32LE(data: Uint8Array, offset: number): number {
   if (offset + 4 > data.length) {
     throw new RangeError(`readU32LE: offset ${offset} + 4 exceeds length ${data.length}`);
