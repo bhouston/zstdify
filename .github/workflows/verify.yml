@@ -29,9 +29,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - id: report
-        uses: bhouston/verifyscript@d786aea1753d74b6390f8d0648358cad71c0d989 # v0.0.19
+        uses: bhouston/verifyscript@e8612503efff3008e7e5498280f9f898257cf1b9 # v0.0.20
         with:
-          version: '0.0.19'
+          version: '0.0.20'
           args: --project packages/zstdify
           minimum-coverage: '0.01'
 
@@ -42,6 +42,6 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: bhouston/verifyscript/badge@d786aea1753d74b6390f8d0648358cad71c0d989 # v0.0.19
+      - uses: bhouston/verifyscript/badge@e8612503efff3008e7e5498280f9f898257cf1b9 # v0.0.20
         with:
           coverage: ${{ needs.verify.outputs.coverage }}

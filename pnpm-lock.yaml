@@ -40,8 +40,8 @@ importers:
         specifier: ^6.0.1
         version: 6.1.3
       verifyscript:
-        specifier: 0.0.19
-        version: 0.0.19
+        specifier: 0.0.20
+        version: 0.0.20
       vite:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@24.10.13)(terser@5.51.4)(yaml@2.9.1)
@@ -824,8 +824,8 @@ packages:
     resolution: {integrity: sha512-hjACA2wU89fwpTn3MNFFnRMtMUZfqnSsyHQCQzSF39d+vahzqVrWvBpBZRO4TaSKYot4Bbi9Bu3BHaZKpnlIlA==}
     hasBin: true
 
-  '@verifyscript/core@0.0.19':
-    resolution: {integrity: sha512-IuMvtUvD9EsD4D/NNJoXJDutienL81V+mqggm8etEZG/CrKtQGnkMYVhGAx4tD48IBVoGt96ZvPPICGAHEtsYw==}
+  '@verifyscript/core@0.0.20':
+    resolution: {integrity: sha512-p9Z/JumK6dkzoC0ePl/8aXttX5+G3ovxOhrcTG/r4KmlrK/BNC2KZQJIgT97/a5cWzOIfHiQfpI07Z/XHhiEAQ==}
     engines: {node: '>=22.12'}
 
   '@vitest/coverage-v8@4.1.0':
@@ -1603,8 +1603,8 @@ packages:
   vega@6.4.6:
     resolution: {integrity: sha512-DVvDXA9yq6h4CNei3UoetJaDr8QBAp0/l/MKoFAie/boJipkpkWgFZi7KpxoQMJYqyOMfuUcgktiF08ata+Egw==}
 
-  verifyscript@0.0.19:
-    resolution: {integrity: sha512-hRBzQ/RseUTVjcK72Jz+NYhmkRxZC7r4mEky5wqOqp2qiERaZIptgISuLmAPAeXYClgwhpUm4ZV8R3vQBkZ4mQ==}
+  verifyscript@0.0.20:
+    resolution: {integrity: sha512-tDZoQwQD4+W4U2gHtMB50Tvv/PUdeHH7b/DcjSXRtThpAswUlXLS03uXpA3StYy4eU6ityTDqY7LClGo3EpizA==}
     engines: {node: '>=22.12'}
     hasBin: true
 
@@ -2147,7 +2147,7 @@ snapshots:
       '@typescript/native-preview-win32-arm64': 7.0.0-dev.20251229.1
       '@typescript/native-preview-win32-x64': 7.0.0-dev.20251229.1
 
-  '@verifyscript/core@0.0.19':
+  '@verifyscript/core@0.0.20':
     dependencies:
       '@eslint-community/regexpp': 4.12.4
       refa: 0.12.1
@@ -3041,11 +3041,11 @@ snapshots:
       vega-voronoi: 5.1.7
       vega-wordcloud: 5.1.7
 
-  verifyscript@0.0.19:
+  verifyscript@0.0.20:
     dependencies:
       '@clidoc/core': 1.1.3
       '@clidoc/yargs': 1.1.3
-      '@verifyscript/core': 0.0.19
+      '@verifyscript/core': 0.0.20
       yargs: 18.2.1
       yargs-file-commands: 2.1.1(yargs@18.2.1)
 
