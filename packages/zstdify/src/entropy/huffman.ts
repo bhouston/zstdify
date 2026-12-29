@@ -17,9 +17,12 @@ export interface HuffmanDecodeTable {
  * Convert weights to number of bits per symbol.
  * Weight = 0 means symbol not present. Weight 1 = least frequent, max weight = most frequent.
  * Number_of_Bits = Weight ? (Max_Number_of_Bits + 1 - Weight) : 0
+ * @ensures result.length === weights.length
  */
 export function weightsToNumBits(weights: readonly number[], maxNumBits: number): number[] {
   const result: number[] = [];
+  /** @invariant i >= 0 && i <= weights.length
+   * @invariant result.length === i */
   for (let i = 0; i < weights.length; i++) {
     const w = weights[i] ?? 0;
     result.push(w ? maxNumBits + 1 - w : 0);

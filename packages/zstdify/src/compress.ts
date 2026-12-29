@@ -28,6 +28,12 @@ const WINDOW_SIZE = 128 * 1024;
 
 type CompressionStrategy = 'fast' | 'lazy' | 'optimal';
 
+/**
+ * @ensures (result === null) === (level <= 1)
+ * @ensures (result === 'fast') === (level > 1 && level <= 3)
+ * @ensures (result === 'lazy') === (level > 3 && level <= 6)
+ * @ensures (result === 'optimal') === !(level <= 6)
+ */
 function selectCompressionStrategy(level: number): CompressionStrategy | null {
   if (level <= 1) return null;
   if (level <= 3) return 'fast';
