@@ -129,6 +129,15 @@ export function decodeFSESymbol(table: FSEDecodeTable, reader: BitReaderReverse,
   return symbol;
 }
 
+/**
+ * @numeric int
+ * @requires 0 <= offset && offset <= data.length - 4
+ * @ensures result >= 0 && result <= 4294967295
+ * @ensures (result & 255) === data[offset]
+ * @ensures ((result >>> 8) & 255) === data[offset + 1]
+ * @ensures ((result >>> 16) & 255) === data[offset + 2]
+ * @ensures (result >>> 24) === data[offset + 3]
+ */
 function readU32LESafe(data: Uint8Array, offset: number): number {
   return (data[offset]! | (data[offset + 1]! << 8) | (data[offset + 2]! << 16) | (data[offset + 3]! << 24)) >>> 0;
 }

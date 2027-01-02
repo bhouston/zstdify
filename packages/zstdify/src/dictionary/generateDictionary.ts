@@ -74,6 +74,11 @@ function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
 }
 
+/**
+ * @numeric int
+ * @ensures result >= 0 && result <= 4294967295
+ * @ensures bytes.length !== 0 || result === 2166136261
+ */
 function hashBytes(bytes: Uint8Array): number {
   // FNV-1a 32-bit
   let hash = 0x811c9dc5;
