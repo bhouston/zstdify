@@ -11,12 +11,30 @@ for (let i = 0; i <= 32; i++) {
   BIT_MASKS[i] = i === 32 ? 0xffffffff : ((1 << i) - 1) >>> 0;
 }
 
+/**
+ * An unsigned byte index can be advanced by four for the second word.
+ * @numeric int
+ * @requires 0 <= idx && idx <= 4294967299
+ * @ensures result >= 0 && result <= 4294967295
+ * @ensures idx >= data.length || (result & 255) === data[idx]
+ * @ensures idx + 3 < data.length || (result >>> 24) === 0
+ * @ensures idx < data.length || result === 0
+ */
 function readU32LEBounded(data: Uint8Array, idx: number): number {
   return (
     ((data[idx] ?? 0) | ((data[idx + 1] ?? 0) << 8) | ((data[idx + 2] ?? 0) << 16) | ((data[idx + 3] ?? 0) << 24)) >>> 0
   );
 }
 
+/**
+ * @numeric int
+ * @requires 0 <= idx && idx <= data.length - 4
+ * @ensures result >= 0 && result <= 4294967295
+ * @ensures (result & 255) === data[idx]
+ * @ensures ((result >>> 8) & 255) === data[idx + 1]
+ * @ensures ((result >>> 16) & 255) === data[idx + 2]
+ * @ensures (result >>> 24) === data[idx + 3]
+ */
 function readU32LEFast(data: Uint8Array, idx: number): number {
   return (data[idx]! | (data[idx + 1]! << 8) | (data[idx + 2]! << 16) | (data[idx + 3]! << 24)) >>> 0;
 }
